@@ -1,0 +1,869 @@
+<title>Logesh S</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: sticky nav with progress line, terminal hero, tool ticker, then About, Skills, Experience, Process, Projects, Background, Contact.
+   Dark-first. Palette: ink navy ground, cyan accent, green for automated, amber for manual. */
+:root {
+  --bg: #0a0f1a;
+  --bg2: #0e1524;
+  --surface: #111a2b;
+  --line: #1f2c44;
+  --fg: #e8eef8;
+  --muted: #93a4bf;
+  --accent: #38d5f0;
+  --accent-ink: #04222a;
+  --accent-soft: rgba(56, 213, 240, 0.12);
+  --ok: #3ddc97;
+  --ok-soft: rgba(61, 220, 151, 0.12);
+  --warn: #f5b84a;
+  --warn-soft: rgba(245, 184, 74, 0.12);
+  --bad: #ff7a7a;
+  --glow: rgba(56, 213, 240, 0.18);
+  --spot: rgba(56, 213, 240, 0.1);
+  --grid: rgba(147, 164, 191, 0.07);
+  --term-bg: #070b14;
+  --term-fg: #cfe0f5;
+  --term-dim: #6f819c;
+  --term-accent: #38d5f0;
+  --term-ok: #3ddc97;
+  --term-line: #1b2740;
+  --font-display: "Chakra Petch", "Arial Narrow", Arial, sans-serif;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --bg: #f2f5fa; --bg2: #e9eef6; --surface: #ffffff; --line: #d6dfeb; --fg: #0f1b2d; --muted: #53647c;
+    --accent: #0a7ea4; --accent-ink: #ffffff; --accent-soft: rgba(10, 126, 164, 0.1);
+    --ok: #12724a; --ok-soft: rgba(18, 114, 74, 0.1); --warn: #9a5b00; --warn-soft: rgba(154, 91, 0, 0.1); --bad: #b3261e;
+    --glow: rgba(10, 126, 164, 0.14); --spot: rgba(10, 126, 164, 0.08); --grid: rgba(15, 27, 45, 0.06);
+    color-scheme: light;
+  }
+}
+:root[data-theme="light"] {
+  --bg: #f2f5fa; --bg2: #e9eef6; --surface: #ffffff; --line: #d6dfeb; --fg: #0f1b2d; --muted: #53647c;
+  --accent: #0a7ea4; --accent-ink: #ffffff; --accent-soft: rgba(10, 126, 164, 0.1);
+  --ok: #12724a; --ok-soft: rgba(18, 114, 74, 0.1); --warn: #9a5b00; --warn-soft: rgba(154, 91, 0, 0.1); --bad: #b3261e;
+  --glow: rgba(10, 126, 164, 0.14); --spot: rgba(10, 126, 164, 0.08); --grid: rgba(15, 27, 45, 0.06);
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
+body { background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 16px; line-height: 1.65; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--bg); }
+a { color: var(--accent); }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; line-height: 1.12; }
+p { margin: 0; }
+.wrap {
+  max-width: 68rem; margin-inline: auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+/* Nav */
+.nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--bg); border-bottom: 1px solid var(--line); }
+.nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; height: 3.5rem; }
+.brand { font-family: var(--font-display); font-weight: 700; font-size: 1.15rem; color: var(--fg); text-decoration: none; letter-spacing: 0.01em; white-space: nowrap; }
+.brand span { color: var(--accent); }
+.nav-right { display: flex; align-items: center; gap: 0.9rem; min-width: 0; }
+.nav-links { display: flex; gap: 1.1rem; font-family: var(--font-mono); font-size: 0.8rem; overflow-x: auto; min-width: 0; scrollbar-width: none; }
+.nav-links::-webkit-scrollbar { display: none; }
+.nav-links a { color: var(--muted); text-decoration: none; white-space: nowrap; }
+.nav-links a:hover { color: var(--accent); }
+.theme { flex: none; font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 0.3rem 0.7rem; cursor: pointer; }
+.theme:hover { color: var(--accent); border-color: var(--accent); }
+.progress { position: absolute; left: 0; bottom: -1px; height: 2px; width: 100%; background: var(--accent); transform-origin: 0 50%; transform: scaleX(0); }
+
+/* Hero */
+.hero { position: relative; overflow: hidden; padding-block: 3.5rem; border-bottom: 1px solid var(--line);
+  background: radial-gradient(52rem 26rem at 85% -10%, var(--glow), transparent 65%); }
+.hero::before { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 44px 44px; -webkit-mask-image: linear-gradient(#000 30%, transparent); mask-image: linear-gradient(#000 30%, transparent); }
+.hero .wrap { position: relative; }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 3rem; align-items: center; }
+.status { display: inline-flex; align-items: center; gap: 0.55rem; font-family: var(--font-mono); font-size: 0.8rem; color: var(--muted); padding: 0.3rem 0.75rem; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); }
+.dot { width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--ok); }
+.hero h1 { font-size: clamp(3rem, 9vw, 5.2rem); font-weight: 700; letter-spacing: -0.015em; margin-top: 1.25rem; }
+.role { font-family: var(--font-display); font-size: clamp(1.1rem, 3vw, 1.45rem); font-weight: 500; color: var(--accent); margin-top: 0.75rem; }
+.lede { max-width: 34rem; margin-top: 1.25rem; color: var(--muted); font-size: 1.05rem; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: 1.75rem; }
+.btn { display: inline-block; padding: 0.7rem 1.1rem; border-radius: 8px; font-weight: 600; font-size: 0.92rem; text-decoration: none; border: 1px solid var(--accent); font-family: var(--font-body); cursor: pointer; }
+.btn-primary { background: var(--accent); color: var(--accent-ink); }
+.btn-primary:hover { filter: brightness(1.08); }
+.btn-ghost { background: transparent; color: var(--accent); }
+.btn-ghost:hover { background: var(--accent-soft); }
+.facts { display: flex; flex-wrap: wrap; gap: 1.25rem 2.25rem; margin-top: 2.25rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
+.fact b { display: block; font-family: var(--font-display); font-size: 1.6rem; font-weight: 700; line-height: 1.1; }
+.fact span { font-family: var(--font-mono); font-size: 0.74rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+
+/* Terminal */
+.term { background: var(--term-bg); border: 1px solid var(--term-line); border-radius: 12px; overflow: hidden; min-width: 0;
+  box-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(56, 213, 240, 0.06); }
+.term-bar { display: flex; align-items: center; gap: 0.4rem; padding: 0.65rem 0.9rem; border-bottom: 1px solid var(--term-line); }
+.term-bar i { width: 0.65rem; height: 0.65rem; border-radius: 50%; display: block; }
+.term-bar i:nth-child(1) { background: #ff6b6b; } .term-bar i:nth-child(2) { background: #f5b84a; } .term-bar i:nth-child(3) { background: #3ddc97; }
+.term-bar span { margin-left: 0.6rem; font-family: var(--font-mono); font-size: 0.75rem; color: var(--term-dim); }
+.term-body { padding: 1.1rem 1.15rem 1.3rem; font-family: var(--font-mono); font-size: 0.84rem; line-height: 1.7; color: var(--term-fg); overflow-wrap: anywhere; }
+.ln { display: block; }
+.ln.cmd { margin-top: 0.7rem; }
+.ln.cmd:first-child { margin-top: 0; }
+.p { color: var(--term-ok); }
+.out { color: var(--term-fg); padding-left: 1.1rem; }
+.out em { font-style: normal; color: var(--term-accent); }
+.cursor { display: inline-block; width: 0.55rem; height: 1rem; background: var(--term-accent); vertical-align: -0.15rem; margin-left: 0.25rem; }
+
+/* Ticker */
+.ticker { border-bottom: 1px solid var(--line); background: var(--bg2); overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.track { display: flex; width: max-content; gap: 2.5rem; padding-block: 0.85rem; font-family: var(--font-mono); font-size: 0.82rem; color: var(--muted); }
+.track span { white-space: nowrap; }
+.track span::before { content: "\25B8"; color: var(--accent); margin-right: 0.6rem; }
+
+/* Sections */
+section.block { padding-block: 4rem 0; }
+.sec-head { display: flex; align-items: baseline; gap: 0.9rem; margin-bottom: 1.75rem; }
+.sec-head h2 { font-size: clamp(1.7rem, 4.5vw, 2.3rem); font-weight: 700; }
+.sec-head .tag-line { font-family: var(--font-mono); font-size: 0.8rem; color: var(--accent); }
+.sec-head::after { content: ""; flex: 1; height: 1px; background: var(--line); min-width: 1rem; align-self: center; }
+
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 1.25rem; min-width: 0; transition: border-color 0.2s; }
+.card:hover { border-color: color-mix(in srgb, var(--accent) 55%, var(--line)); background-image: radial-gradient(260px circle at var(--mx, 50%) var(--my, -60%), var(--spot), transparent 70%); }
+.card h3 { font-size: 1.05rem; font-weight: 600; }
+.muted { color: var(--muted); }
+
+/* About */
+.about { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 1.25rem; align-items: start; }
+.about .copy p + p { margin-top: 1rem; }
+.about .copy p { font-size: 1.05rem; }
+.now h3 { font-family: var(--font-mono); font-size: 0.78rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.6rem; }
+.kv { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.55rem 1rem; font-size: 0.92rem; }
+.kv dt { font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent); padding-top: 0.12rem; }
+.kv dd { margin: 0; }
+
+/* Skills */
+.skill-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 1rem; }
+.skill-grid h3 { font-family: var(--font-mono); font-size: 0.8rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.8rem; }
+.chips { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+.chip { font-family: var(--font-mono); font-size: 0.78rem; padding: 0.28rem 0.6rem; border-radius: 6px; background: var(--accent-soft); color: var(--accent); }
+
+/* Timeline */
+.timeline { margin-left: 0.5rem; padding-left: 1.75rem; border-left: 1px solid var(--line); display: grid; gap: 1.5rem; }
+.job { position: relative; }
+.job::before { content: ""; position: absolute; left: calc(-1.75rem - 0.36rem - 1px); top: 1.6rem; width: 0.7rem; height: 0.7rem; border-radius: 50%; background: var(--bg); border: 2px solid var(--accent); }
+.job.now::before { background: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
+.job-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.25rem 1rem; }
+.job h3 { font-size: 1.3rem; }
+.when { font-family: var(--font-mono); font-size: 0.8rem; color: var(--muted); }
+.org { color: var(--muted); margin-top: 0.15rem; }
+ul.dots { margin: 0.9rem 0 0; padding-left: 1.15rem; }
+ul.dots li { margin-top: 0.3rem; }
+ul.dots li::marker { color: var(--accent); }
+
+/* Process */
+.steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; counter-reset: step; }
+.step { counter-increment: step; }
+.step::before { content: "0" counter(step); display: block; font-family: var(--font-mono); font-size: 0.8rem; color: var(--accent); margin-bottom: 0.5rem; }
+.step p { margin-top: 0.4rem; color: var(--muted); font-size: 0.93rem; }
+.lifecycle { margin-top: 1.25rem; }
+.lifecycle h3 { font-family: var(--font-mono); font-size: 0.78rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.8rem; }
+.flow { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.4rem; font-family: var(--font-mono); font-size: 0.8rem; }
+.flow b { font-weight: 500; padding: 0.3rem 0.7rem; border-radius: 6px; background: var(--accent-soft); color: var(--accent); }
+.flow b.end { background: var(--ok-soft); color: var(--ok); }
+.flow i { font-style: normal; color: var(--muted); }
+.flow-note { margin-top: 0.8rem; color: var(--muted); font-size: 0.9rem; }
+
+/* Projects */
+.projects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; align-items: start; }
+.project { display: flex; flex-direction: column; padding: 0; overflow: hidden; }
+.p-bar { display: flex; align-items: center; gap: 0.4rem; padding: 0.6rem 1rem; background: var(--bg2); border-bottom: 1px solid var(--line); }
+.p-bar i { width: 0.55rem; height: 0.55rem; border-radius: 50%; background: var(--line); display: block; }
+.p-bar span { margin-left: 0.5rem; font-family: var(--font-mono); font-size: 0.74rem; color: var(--muted); }
+.p-body { padding: 1.25rem; display: flex; flex-direction: column; min-width: 0; }
+.project h3 { font-size: 1.4rem; font-weight: 700; }
+.project .lead { margin-top: 0.55rem; color: var(--muted); }
+.cases { margin-top: 1rem; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--bg); }
+.case { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.75rem; align-items: center; padding: 0.5rem 0.8rem; font-family: var(--font-mono); font-size: 0.82rem; }
+.case + .case { border-top: 1px solid var(--line); }
+.pill { font-size: 0.7rem; padding: 0.12rem 0.5rem; border-radius: 999px; background: var(--ok-soft); color: var(--ok); white-space: nowrap; }
+.pill.manual { background: var(--warn-soft); color: var(--warn); }
+.pill.neg { background: rgba(255, 122, 122, 0.12); color: var(--bad); }
+.tools { padding-top: 1.1rem; }
+.sub { margin-top: 1.1rem; font-family: var(--font-mono); font-size: 0.76rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+
+details.more { margin-top: 1.1rem; border-top: 1px solid var(--line); padding-top: 0.9rem; }
+details.more summary { cursor: pointer; font-family: var(--font-mono); font-size: 0.82rem; color: var(--accent); list-style: none; display: flex; align-items: center; gap: 0.5rem; }
+details.more summary::-webkit-details-marker { display: none; }
+details.more summary::before { content: "+"; display: inline-grid; place-items: center; width: 1.2rem; height: 1.2rem; border: 1px solid var(--accent); border-radius: 4px; line-height: 1; }
+details.more[open] summary::before { content: "\2212"; }
+details.more > div { margin-top: 0.9rem; }
+.tablewrap { margin-top: 0.7rem; overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); }
+table { border-collapse: collapse; width: 100%; min-width: 30rem; font-size: 0.84rem; }
+th, td { text-align: left; padding: 0.55rem 0.75rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-family: var(--font-mono); font-weight: 500; font-size: 0.72rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+tr:last-child td { border-bottom: 0; }
+td.id { font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent); white-space: nowrap; }
+
+/* Tabs */
+.tabs { margin-top: 1.1rem; }
+.tablist { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.tab { font-family: var(--font-mono); font-size: 0.78rem; padding: 0.35rem 0.8rem; border-radius: 6px; border: 1px solid var(--line); background: transparent; color: var(--muted); cursor: pointer; }
+.tab:hover { color: var(--fg); }
+.tab[aria-selected="true"] { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
+.panel[hidden] { display: none; }
+.panel { margin-top: 0.4rem; }
+
+/* Background */
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+.stack { display: grid; gap: 1.25rem; align-content: start; }
+.card .grade { display: inline-block; margin-top: 0.7rem; font-family: var(--font-mono); font-size: 0.78rem; padding: 0.15rem 0.55rem; border-radius: 6px; border: 1px solid var(--line); color: var(--muted); }
+.col-label { font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.75rem; }
+
+/* Contact */
+.contact { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 1.25rem; align-items: stretch; }
+.big { font-family: var(--font-display); font-size: clamp(1.7rem, 5vw, 2.4rem); font-weight: 700; line-height: 1.12; }
+.mail { margin-top: 1rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
+.mail code { font-family: var(--font-mono); font-size: 0.92rem; padding: 0.5rem 0.8rem; border-radius: 8px; background: var(--bg); border: 1px solid var(--line); overflow-wrap: anywhere; user-select: all; }
+.links { display: grid; gap: 0.6rem; align-content: start; }
+.links a { display: flex; justify-content: space-between; gap: 1rem; padding: 0.8rem 1rem; border: 1px solid var(--line); border-radius: 10px; text-decoration: none; color: var(--fg); background: var(--surface); font-weight: 500; }
+.links a span { font-family: var(--font-mono); font-size: 0.78rem; color: var(--muted); overflow-wrap: anywhere; text-align: right; }
+.links a:hover { border-color: var(--accent); }
+
+.filters { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 1.25rem; }
+.project[hidden] { display: none; }
+.lab { display: grid; gap: 1.25rem; }
+pre.code { margin: 0.9rem 0 0; padding: 1rem; background: var(--term-bg); color: var(--term-fg); border: 1px solid var(--term-line); border-radius: 8px; overflow-x: auto; font-family: var(--font-mono); font-size: 0.8rem; line-height: 1.7; }
+.code .k { color: #7ab8ff; } .code .s { color: #3ddc97; } .code .c { color: #6f819c; } .code .t { color: #f5b84a; }
+.note { margin-top: 0.7rem; color: var(--muted); font-size: 0.88rem; }
+.sev { font-family: var(--font-mono); font-size: 0.72rem; padding: 0.12rem 0.5rem; border-radius: 999px; background: rgba(255, 122, 122, 0.12); color: var(--bad); }
+.shell-out { max-height: 17rem; overflow-y: auto; padding: 1rem 1.15rem 0.4rem; font-family: var(--font-mono); font-size: 0.84rem; line-height: 1.7; color: var(--term-fg); overflow-wrap: anywhere; }
+.shell-out div { white-space: pre-wrap; }
+.shell-out .echo { color: var(--term-ok); margin-top: 0.5rem; }
+.shell-out .dim { color: var(--term-dim); }
+.shell-form { display: flex; align-items: center; gap: 0.5rem; padding: 0.4rem 1.15rem 0.9rem; font-family: var(--font-mono); }
+.shell-form .p { color: var(--term-ok); font-size: 0.84rem; }
+.shell-form input { flex: 1; min-width: 0; background: transparent; border: 0; color: var(--term-fg); font-family: var(--font-mono); font-size: 16px; padding: 0.35rem 0; }
+.shell-form input:focus { outline: none; }
+.shell-form:focus-within { box-shadow: inset 0 -1px 0 var(--term-accent); }
+.quick { display: flex; flex-wrap: wrap; gap: 0.4rem; padding: 0 1.15rem 1.1rem; }
+.quick button { font-family: var(--font-mono); font-size: 0.74rem; padding: 0.25rem 0.6rem; border-radius: 6px; border: 1px solid var(--term-line); background: transparent; color: var(--term-dim); cursor: pointer; }
+.quick button:hover { color: var(--term-accent); border-color: var(--term-accent); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+footer { margin-top: 4rem; padding-block: 1.75rem; border-top: 1px solid var(--line); color: var(--muted); }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 1.5rem; font-family: var(--font-mono); font-size: 0.78rem; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .dot { animation: ping 2s infinite; }
+  .ln { animation: rise 0.45s both; animation-delay: calc(var(--i) * 0.11s); }
+  .cursor { animation: blink 1.1s steps(1) infinite; }
+  .track { animation: slide 38s linear infinite; }
+  .ticker:hover .track { animation-play-state: paused; }
+  .project { transition: transform 0.2s, border-color 0.2s; }
+  .project:hover { transform: translateY(-3px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ticker { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
+  .track [aria-hidden="true"] { display: none; }
+}
+@keyframes ping { 0% { box-shadow: 0 0 0 0 rgba(61, 220, 151, 0.55); } 70%, 100% { box-shadow: 0 0 0 8px rgba(61, 220, 151, 0); } }
+@keyframes rise { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }
+@keyframes blink { 50% { opacity: 0; } }
+@keyframes slide { to { transform: translateX(-50%); } }
+
+@media (max-width: 860px) {
+  .hero { padding-block: 2.25rem 2.5rem; }
+  .hero-grid, .projects, .two, .contact, .about { grid-template-columns: minmax(0, 1fr); }
+  .hero-grid { gap: 2rem; }
+  .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  section.block { padding-top: 3rem; }
+}
+@media (max-width: 520px) {
+  .steps { grid-template-columns: minmax(0, 1fr); }
+  .nav-links { gap: 0.9rem; }
+}
+</style>
+
+<nav class="nav" aria-label="Sections">
+  <div class="wrap">
+    <a class="brand" href="#top">Logesh<span>.</span>S</a>
+    <div class="nav-right">
+      <div class="nav-links">
+        <a href="#about">about</a>
+        <a href="#skills">skills</a>
+        <a href="#experience">experience</a>
+        <a href="#process">process</a>
+        <a href="#projects">projects</a>
+        <a href="#lab">lab</a>
+        <a href="#contact">contact</a>
+      </div>
+      <button class="theme" id="theme" type="button" aria-label="Switch between light and dark theme">theme</button>
+    </div>
+  </div>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="status"><span class="dot" aria-hidden="true"></span>Working as QA Analyst</span>
+      <h1>Logesh S</h1>
+      <p class="role">QA Analyst &middot; Manual &amp; Automation Testing</p>
+      <p class="lede">MCA graduate who tests web applications by hand and automates the repeatable parts with Selenium, Java and TestNG. I write clear test cases, report defects with the detail developers need, and care about releasing software that works.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://www.linkedin.com/in/logesh-s-1ab55525b" target="_blank" rel="noopener">Connect on LinkedIn</a>
+        <a class="btn btn-ghost" href="https://github.com/Logesh-443" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn btn-ghost" href="#projects">See projects</a>
+      </div>
+      <div class="facts">
+        <div class="fact"><b>4</b><span>Projects</span></div>
+        <div class="fact"><b>3 mo</b><span>QA internship</span></div>
+        <div class="fact"><b>8.74</b><span>MCA grade</span></div>
+      </div>
+    </div>
+
+    <div class="term" role="img" aria-label="Terminal window listing Logesh's role, stack and projects">
+      <div class="term-bar"><i></i><i></i><i></i><span>logesh@qa: ~</span></div>
+      <div class="term-body">
+        <span class="ln cmd" style="--i:0"><span class="p">$</span> whoami</span>
+        <span class="ln out" style="--i:1">Logesh S, <em>QA Analyst</em> at Twite AI Technologies</span>
+        <span class="ln cmd" style="--i:2"><span class="p">$</span> cat stack.txt</span>
+        <span class="ln out" style="--i:3">Selenium WebDriver, Java, TestNG,</span>
+        <span class="ln out" style="--i:4">Maven, POM, Postman, SQL, Git</span>
+        <span class="ln cmd" style="--i:5"><span class="p">$</span> ls projects/</span>
+        <span class="ln out" style="--i:6"><em>demo-web-shop/</em> <em>google-pay/</em></span>
+        <span class="ln out" style="--i:7"><em>cashless-bus-system/</em></span>
+        <span class="ln out" style="--i:8"><em>doorstep-repair-service/</em></span>
+        <span class="ln cmd" style="--i:9"><span class="p">$</span> <span class="cursor" aria-hidden="true"></span></span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="ticker" aria-label="Tools and technologies">
+  <div class="track">
+    <span>Selenium WebDriver</span><span>Java</span><span>TestNG</span><span>Maven</span><span>Page Object Model</span><span>Extent Reports</span><span>Postman</span><span>SQL</span><span>Git</span><span>Agile</span><span>STLC</span><span>React.js</span><span>Node.js</span><span>Express.js</span><span>MongoDB</span><span>MySQL</span><span>JavaScript</span>
+    <span aria-hidden="true">Selenium WebDriver</span><span aria-hidden="true">Java</span><span aria-hidden="true">TestNG</span><span aria-hidden="true">Maven</span><span aria-hidden="true">Page Object Model</span><span aria-hidden="true">Extent Reports</span><span aria-hidden="true">Postman</span><span aria-hidden="true">SQL</span><span aria-hidden="true">Git</span><span aria-hidden="true">Agile</span><span aria-hidden="true">STLC</span><span aria-hidden="true">React.js</span><span aria-hidden="true">Node.js</span><span aria-hidden="true">Express.js</span><span aria-hidden="true">MongoDB</span><span aria-hidden="true">MySQL</span><span aria-hidden="true">JavaScript</span>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <section class="block" id="about">
+    <div class="sec-head"><h2>About</h2><span class="tag-line">/me</span></div>
+    <div class="about">
+      <div class="copy">
+        <p>I&rsquo;m a QA Analyst at Twite AI Technologies Pvt. Ltd., where I joined as a software testing intern and now work on delivering high-quality software through manual and automation testing.</p>
+        <p>My day-to-day covers functional and regression testing, test case design and execution, bug reporting and defect tracking. On the automation side I work with Selenium WebDriver, Core Java, TestNG and the Page Object Model, plus Postman for API testing and SQL for checking data.</p>
+        <p>I like learning, improving how I test, and exploring automation frameworks, and I enjoy working with developers and other testers to build software that is reliable and efficient.</p>
+      </div>
+      <div class="card now">
+        <h3>At a glance</h3>
+        <dl class="kv">
+          <dt>role</dt><dd>QA Analyst, Twite AI Technologies</dd>
+          <dt>degree</dt><dd>MCA, Kalasalingam University</dd>
+          <dt>focus</dt><dd>Manual and automation testing</dd>
+          <dt>tools</dt><dd>Selenium, Java, TestNG, Postman, SQL</dd>
+          <dt>method</dt><dd>Agile, SDLC, STLC</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="skills">
+    <div class="sec-head"><h2>Skills</h2><span class="tag-line">/stack</span></div>
+    <div class="skill-grid">
+      <div class="card">
+        <h3>Automation</h3>
+        <div class="chips"><span class="chip">Selenium WebDriver</span><span class="chip">Core Java</span><span class="chip">TestNG</span><span class="chip">Maven</span><span class="chip">Page Object Model</span><span class="chip">Extent Reports</span></div>
+      </div>
+      <div class="card">
+        <h3>Manual testing</h3>
+        <div class="chips"><span class="chip">Functional</span><span class="chip">Regression</span><span class="chip">Retesting</span><span class="chip">UI</span><span class="chip">Exploratory</span><span class="chip">Test case design</span></div>
+      </div>
+      <div class="card">
+        <h3>API &amp; data</h3>
+        <div class="chips"><span class="chip">Postman</span><span class="chip">SQL</span></div>
+      </div>
+      <div class="card">
+        <h3>Process &amp; tools</h3>
+        <div class="chips"><span class="chip">STLC</span><span class="chip">SDLC</span><span class="chip">Agile</span><span class="chip">Defect lifecycle</span><span class="chip">Git</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="experience">
+    <div class="sec-head"><h2>Experience</h2><span class="tag-line">/career</span></div>
+    <div class="timeline">
+      <div class="job now card">
+        <div class="job-head">
+          <h3>QA Analyst</h3>
+          <span class="when">After Nov 2026 &ndash; present</span>
+        </div>
+        <p class="org">Twite AI Technologies Pvt. Ltd.</p>
+        <ul class="dots">
+          <li>Manual and automation testing of web applications.</li>
+          <li>Test case design, execution, bug reporting and defect tracking.</li>
+          <li>Regression testing and Selenium framework work with Java and TestNG.</li>
+        </ul>
+      </div>
+      <div class="job card">
+        <div class="job-head">
+          <h3>Software Testing Intern</h3>
+          <span class="when">17 Aug 2026 &ndash; 17 Nov 2026</span>
+        </div>
+        <p class="org">Twite AI Technologies Pvt. Ltd. &middot; 3 months</p>
+        <ul class="dots">
+          <li>Functional, manual and regression testing of web applications.</li>
+          <li>Prepared test cases and test scenarios.</li>
+          <li>Found, reported and tracked bugs, then retested to verify fixes.</li>
+          <li>Basic performance testing and security testing fundamentals.</li>
+          <li>Wrote test documentation and reports.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="process">
+    <div class="sec-head"><h2>How I test</h2><span class="tag-line">/process</span></div>
+    <div class="steps">
+      <div class="card step"><h3>Understand the requirement</h3><p>Read the feature through the SDLC and STLC, and list what has to work.</p></div>
+      <div class="card step"><h3>Design test cases</h3><p>Write test scenarios and cases, with positive and negative paths.</p></div>
+      <div class="card step"><h3>Execute</h3><p>Run functional, UI and exploratory tests by hand on the web application.</p></div>
+      <div class="card step"><h3>Report defects</h3><p>Log each bug with clear steps so it can be tracked and fixed.</p></div>
+      <div class="card step"><h3>Retest and regress</h3><p>Verify fixes, then re-run regression so nothing else breaks.</p></div>
+      <div class="card step"><h3>Automate and document</h3><p>Automate stable flows with Selenium and TestNG, and report results.</p></div>
+    </div>
+    <div class="card lifecycle">
+      <h3>Defect lifecycle</h3>
+      <div class="flow"><b>New</b><i>&rarr;</i><b>Assigned</b><i>&rarr;</i><b>Fixed</b><i>&rarr;</i><b>Retest</b><i>&rarr;</i><b class="end">Closed</b></div>
+      <p class="flow-note">If the retest fails, the defect is reopened and goes back to the developer.</p>
+    </div>
+  </section>
+
+  <section class="block" id="projects">
+    <div class="sec-head"><h2>Projects</h2><span class="tag-line">/work</span></div>
+    <div class="filters" role="group" aria-label="Filter projects">
+      <button class="tab" type="button" aria-selected="true" data-filter="all">All</button>
+      <button class="tab" type="button" aria-selected="false" data-filter="automation">Automation</button>
+      <button class="tab" type="button" aria-selected="false" data-filter="manual">Manual testing</button>
+      <button class="tab" type="button" aria-selected="false" data-filter="fullstack">Full-stack</button>
+    </div>
+    <div class="projects">
+
+      <article class="card project">
+        <div class="p-bar"><i></i><i></i><i></i><span>manual + automation testing</span></div>
+        <div class="p-body">
+          <h3>Demo Web Shop</h3>
+          <p class="lead">An e-commerce application tested end to end. I wrote the manual test cases first, then automated the critical flows as a framework built on the Page Object Model.</p>
+          <div class="cases" role="list" aria-label="Automated flows">
+            <div class="case" role="listitem"><span>Registration</span><span class="pill">Automated</span></div>
+            <div class="case" role="listitem"><span>Login</span><span class="pill">Automated</span></div>
+            <div class="case" role="listitem"><span>Cart</span><span class="pill">Automated</span></div>
+            <div class="case" role="listitem"><span>Checkout</span><span class="pill">Automated</span></div>
+          </div>
+          <details class="more">
+            <summary>How it was built</summary>
+            <div>
+              <ul class="dots" style="margin-top:0">
+                <li>Manual test cases written for the full e-commerce workflow before any automation.</li>
+                <li>Critical scenarios automated with Selenium WebDriver and Java, run through TestNG and built with Maven.</li>
+                <li>Page Object Model keeps page locators and actions apart from the test logic.</li>
+                <li>Extent Reports produces a readable report of each run.</li>
+              </ul>
+              <p class="sub">Example test case format</p>
+              <div class="tablewrap">
+                <table>
+                  <thead><tr><th>ID</th><th>Scenario</th><th>Expected result</th><th>Type</th></tr></thead>
+                  <tbody>
+                    <tr><td class="id">LOGIN-01</td><td>Log in with valid credentials</td><td>User is signed in and sees their account</td><td><span class="pill">Positive</span></td></tr>
+                    <tr><td class="id">LOGIN-02</td><td>Log in with a wrong password</td><td>Error message appears and user stays signed out</td><td><span class="pill neg">Negative</span></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </details>
+          <div class="chips tools"><span class="chip">Selenium WebDriver</span><span class="chip">Java</span><span class="chip">TestNG</span><span class="chip">Maven</span><span class="chip">POM</span><span class="chip">Extent Reports</span></div>
+        </div>
+      </article>
+
+      <article class="card project">
+        <div class="p-bar"><i></i><i></i><i></i><span>manual testing</span></div>
+        <div class="p-body">
+          <h3>Google Pay</h3>
+          <p class="lead">Designed and executed test cases for the main features of a UPI payments app, including negative scenarios.</p>
+          <div class="cases" role="list" aria-label="Features covered">
+            <div class="case" role="listitem"><span>Login</span><span class="pill manual">Manual</span></div>
+            <div class="case" role="listitem"><span>UPI registration</span><span class="pill manual">Manual</span></div>
+            <div class="case" role="listitem"><span>Money transfer</span><span class="pill manual">Manual</span></div>
+            <div class="case" role="listitem"><span>Bill payments</span><span class="pill manual">Manual</span></div>
+            <div class="case" role="listitem"><span>Transaction history</span><span class="pill manual">Manual</span></div>
+          </div>
+          <details class="more">
+            <summary>Testing approach</summary>
+            <div>
+              <ul class="dots" style="margin-top:0">
+                <li>Test cases designed per feature, from login through transaction history.</li>
+                <li>Functional testing of each payment flow.</li>
+                <li>UI testing of screens and navigation.</li>
+                <li>Regression testing to confirm earlier flows still work.</li>
+                <li>Exploratory testing, plus negative scenarios for each feature.</li>
+              </ul>
+            </div>
+          </details>
+          <div class="chips tools"><span class="chip">Functional</span><span class="chip">UI</span><span class="chip">Regression</span><span class="chip">Exploratory</span></div>
+        </div>
+      </article>
+
+      <article class="card project">
+        <div class="p-bar"><i></i><i></i><i></i><span>full-stack web application</span></div>
+        <div class="p-body">
+          <h3>Cashless Bus Transport System</h3>
+          <p class="lead">Bus ticketing without paper rolls or cash change. Passengers pay digitally, so the conductor no longer asks every passenger for a destination and prints a ticket by hand.</p>
+          <div class="tabs" data-tabs>
+            <div class="tablist" role="tablist" aria-label="Before and after">
+              <button class="tab" role="tab" type="button" aria-selected="true" data-tab="bus-old">Existing system</button>
+              <button class="tab" role="tab" type="button" aria-selected="false" data-tab="bus-new">Proposed system</button>
+            </div>
+            <div class="panel" role="tabpanel" data-panel="bus-old">
+              <ul class="dots">
+                <li>The conductor visits each passenger, asks the destination and writes a ticket on a paper roll.</li>
+                <li>Passengers need exact change, or the conductor returns it, which often leads to conflict.</li>
+                <li>No electronic records, so travel patterns are hard to analyze.</li>
+                <li>A lost ticket means paying the full fare again.</li>
+              </ul>
+            </div>
+            <div class="panel" role="tabpanel" data-panel="bus-new" hidden>
+              <ul class="dots">
+                <li>Cashless payment replaces cash and paper tickets.</li>
+                <li>User accounts with balance management and automatic top-ups for travel funds.</li>
+                <li>Electronic transaction records for analyzing travel patterns.</li>
+                <li>The conductor no longer asks each passenger for a destination or prints tickets.</li>
+              </ul>
+            </div>
+          </div>
+          <details class="more">
+            <summary>System components</summary>
+            <div>
+              <div class="chips">
+                <span class="chip">Card readers</span><span class="chip">Payment processing</span><span class="chip">Ticketing software</span><span class="chip">Communication infrastructure</span><span class="chip">Central database</span><span class="chip">Account management</span><span class="chip">Reporting &amp; analytics</span><span class="chip">Security</span><span class="chip">Maintenance &amp; support</span>
+              </div>
+              <p class="flow-note">Documented with a use case diagram and a data flow diagram.</p>
+            </div>
+          </details>
+          <div class="chips tools"><span class="chip">React.js</span><span class="chip">Node.js</span><span class="chip">Express.js</span><span class="chip">MongoDB</span></div>
+        </div>
+      </article>
+
+      <article class="card project">
+        <div class="p-bar"><i></i><i></i><i></i><span>web application</span></div>
+        <div class="p-body">
+          <h3>Doorstep Electronic Repair Service</h3>
+          <p class="lead">A platform where customers book on-site repairs for their electronic devices at home or work, instead of travelling to a repair shop with long waits and unclear costs.</p>
+          <div class="tabs" data-tabs>
+            <div class="tablist" role="tablist" aria-label="Modules">
+              <button class="tab" role="tab" type="button" aria-selected="true" data-tab="rep-user">User</button>
+              <button class="tab" role="tab" type="button" aria-selected="false" data-tab="rep-tech">Technician</button>
+              <button class="tab" role="tab" type="button" aria-selected="false" data-tab="rep-admin">Admin</button>
+            </div>
+            <div class="panel" role="tabpanel" data-panel="rep-user">
+              <ul class="dots">
+                <li>Register and log in.</li>
+                <li>Request a repair with device details and the issue.</li>
+                <li>Schedule an appointment for a date and time that suits them.</li>
+                <li>Browse technician profiles with ratings and reviews, then choose one.</li>
+                <li>Pay for the service online.</li>
+              </ul>
+            </div>
+            <div class="panel" role="tabpanel" data-panel="rep-tech" hidden>
+              <ul class="dots">
+                <li>Register with qualifications, specialties and experience.</li>
+                <li>Manage the profile, availability and service areas.</li>
+                <li>See incoming requests and accept or decline them.</li>
+                <li>View ratings and feedback from customers.</li>
+              </ul>
+            </div>
+            <div class="panel" role="tabpanel" data-panel="rep-admin" hidden>
+              <ul class="dots">
+                <li>Log in to the admin area.</li>
+                <li>Add, edit or remove technician profiles.</li>
+                <li>Monitor service requests and appointment schedules.</li>
+                <li>Review and respond to customer feedback.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="chips tools"><span class="chip">JavaScript</span><span class="chip">MySQL</span></div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section class="block" id="lab">
+    <div class="sec-head"><h2>Lab</h2><span class="tag-line">/samples</span></div>
+    <div class="lab">
+
+      <div class="card" data-tabs>
+        <h3>How my work looks</h3>
+        <p class="note">Illustrative samples that show the format and style I use. They are examples, not output from a real project.</p>
+        <div class="tablist" role="tablist" aria-label="Samples" style="margin-top:1rem">
+          <button class="tab" role="tab" type="button" aria-selected="true" data-tab="s-bug">Bug report</button>
+          <button class="tab" role="tab" type="button" aria-selected="false" data-tab="s-pom">Page Object (Java)</button>
+          <button class="tab" role="tab" type="button" aria-selected="false" data-tab="s-api">API check</button>
+        </div>
+        <div class="panel" role="tabpanel" data-panel="s-bug">
+          <dl class="kv" style="margin-top:1rem">
+            <dt>id</dt><dd>BUG-101</dd>
+            <dt>title</dt><dd>Cart total does not update after an item is removed</dd>
+            <dt>severity</dt><dd><span class="sev">Major</span></dd>
+            <dt>environment</dt><dd>Chrome, Windows</dd>
+            <dt>steps</dt><dd>1. Add two items to the cart. 2. Open the cart. 3. Remove one item.</dd>
+            <dt>expected</dt><dd>Cart total drops by the price of the removed item.</dd>
+            <dt>actual</dt><dd>Total stays the same until the page is refreshed.</dd>
+            <dt>status</dt><dd>New</dd>
+          </dl>
+        </div>
+        <div class="panel" role="tabpanel" data-panel="s-pom" hidden>
+<pre class="code"><span class="c">// Page class: locators and actions live here</span>
+<span class="k">public class</span> <span class="t">LoginPage</span> {
+    <span class="k">private final</span> WebDriver driver;
+    <span class="k">private final</span> By email = By.id(<span class="s">"email"</span>);
+    <span class="k">private final</span> By password = By.id(<span class="s">"password"</span>);
+    <span class="k">private final</span> By submit = By.id(<span class="s">"login"</span>);
+
+    <span class="k">public</span> LoginPage(WebDriver driver) { <span class="k">this</span>.driver = driver; }
+
+    <span class="k">public void</span> login(String user, String pass) {
+        driver.findElement(email).sendKeys(user);
+        driver.findElement(password).sendKeys(pass);
+        driver.findElement(submit).click();
+    }
+}
+
+<span class="c">// Test class: TestNG scenario reads like a sentence</span>
+<span class="t">@Test</span>
+<span class="k">public void</span> validLoginShowsAccount() {
+    <span class="k">new</span> LoginPage(driver).login(<span class="s">"user@example.com"</span>, <span class="s">"secret"</span>);
+    Assert.assertTrue(accountPage.isDisplayed());
+}</pre>
+          <p class="note">The Page Object Model keeps locators in one place, so a changed button means one fix, not many.</p>
+        </div>
+        <div class="panel" role="tabpanel" data-panel="s-api" hidden>
+          <dl class="kv" style="margin-top:1rem">
+            <dt>request</dt><dd>GET a list endpoint in Postman</dd>
+            <dt>status</dt><dd>Check the response code is 200</dd>
+            <dt>body</dt><dd>Check required fields exist and have the right type</dd>
+            <dt>negative</dt><dd>Send a bad ID or missing token and check for a clear 4xx error</dd>
+            <dt>data</dt><dd>Confirm the record in the database with a SQL query</dd>
+          </dl>
+        </div>
+      </div>
+
+      <div class="term shell">
+        <div class="term-bar"><i></i><i></i><i></i><span>try me: type a command</span></div>
+        <div class="shell-out" id="shell-out" aria-live="polite">
+          <div class="dim">Welcome. Type help to see what you can ask.</div>
+        </div>
+        <form class="shell-form" id="shell-form" autocomplete="off">
+          <label class="sr-only" for="cmd">Command</label>
+          <span class="p" aria-hidden="true">$</span>
+          <input id="cmd" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="help">
+        </form>
+        <div class="quick">
+          <button type="button" data-run="help">help</button>
+          <button type="button" data-run="skills">skills</button>
+          <button type="button" data-run="projects">projects</button>
+          <button type="button" data-run="experience">experience</button>
+          <button type="button" data-run="contact">contact</button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="block" id="background">
+    <div class="sec-head"><h2>Background</h2><span class="tag-line">/learning</span></div>
+    <div class="two">
+      <div>
+        <p class="col-label">Training</p>
+        <div class="stack">
+          <div class="card">
+            <h3>Software Testing Certification</h3>
+            <p class="org">Revive Technologies</p>
+            <p class="org">Manual testing and QA automation: STLC, test case design, defect reporting, Agile and Selenium.</p>
+          </div>
+          <div class="card">
+            <h3>Java Training</h3>
+            <p class="org">Besant Technologies, Bengaluru (BTM Layout)</p>
+            <p class="org">Core Java and OOPs, Collections and exception handling, JDBC and Servlets, real-time project practices.</p>
+          </div>
+        </div>
+      </div>
+      <div>
+        <p class="col-label">Education</p>
+        <div class="stack">
+          <div class="card">
+            <h3>Master of Computer Applications (MCA)</h3>
+            <p class="org">Kalasalingam University</p>
+            <span class="grade">Grade 8.74</span>
+          </div>
+          <div class="card">
+            <h3>Bachelor&rsquo;s degree, Computer Science</h3>
+            <p class="org">Sri S. Ramasamy Naidu Memorial College, Sattur</p>
+            <span class="grade">Grade 7.74</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="contact">
+    <div class="sec-head"><h2>Contact</h2><span class="tag-line">/hello</span></div>
+    <div class="contact">
+      <div class="card">
+        <p class="big">Let&rsquo;s talk about quality software.</p>
+        <div class="mail">
+          <code id="email">logeshseenivasan844@gmail.com</code>
+          <button class="btn btn-ghost" id="copy" type="button">Copy email</button>
+        </div>
+      </div>
+      <div class="links">
+        <a href="mailto:logeshseenivasan844@gmail.com">Email <span>logeshseenivasan844@gmail.com</span></a>
+        <a href="https://github.com/Logesh-443" target="_blank" rel="noopener">GitHub <span>github.com/Logesh-443</span></a>
+        <a href="https://www.linkedin.com/in/logesh-s-1ab55525b" target="_blank" rel="noopener">LinkedIn <span>logesh-s-1ab55525b</span></a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Logesh S &middot; QA Analyst</span>
+    <span>Selenium &middot; Java &middot; TestNG</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var root = document.documentElement;
+
+  /* Theme toggle */
+  var themeBtn = document.getElementById("theme");
+  try { var saved = localStorage.getItem("ls-theme"); if (saved === "light" || saved === "dark") root.setAttribute("data-theme", saved); } catch (e) {}
+  function effective() {
+    var t = root.getAttribute("data-theme");
+    if (t) return t;
+    return window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+  }
+  if (themeBtn) themeBtn.addEventListener("click", function () {
+    var next = effective() === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("ls-theme", next); } catch (e) {}
+  });
+
+  /* Scroll progress */
+  var bar = document.getElementById("progress");
+  function onScroll() {
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    var p = h > 0 ? Math.min(1, Math.max(0, window.scrollY / h)) : 0;
+    if (bar) bar.style.transform = "scaleX(" + p + ")";
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  /* Card spotlight */
+  document.addEventListener("pointermove", function (e) {
+    var c = e.target && e.target.closest ? e.target.closest(".card") : null;
+    if (!c) return;
+    var r = c.getBoundingClientRect();
+    c.style.setProperty("--mx", (e.clientX - r.left) + "px");
+    c.style.setProperty("--my", (e.clientY - r.top) + "px");
+  });
+
+  /* Tabs */
+  Array.prototype.forEach.call(document.querySelectorAll("[data-tabs]"), function (box) {
+    var tabs = box.querySelectorAll("[data-tab]");
+    var panels = box.querySelectorAll("[data-panel]");
+    Array.prototype.forEach.call(tabs, function (tab) {
+      tab.addEventListener("click", function () {
+        Array.prototype.forEach.call(tabs, function (t) { t.setAttribute("aria-selected", t === tab ? "true" : "false"); });
+        Array.prototype.forEach.call(panels, function (p) { p.hidden = p.getAttribute("data-panel") !== tab.getAttribute("data-tab"); });
+      });
+    });
+  });
+
+  /* Project filter */
+  var catMap = { "Demo Web Shop": ["automation", "manual"], "Google Pay": ["manual"], "Cashless Bus Transport System": ["fullstack"], "Doorstep Electronic Repair Service": ["fullstack"] };
+  var cards = document.querySelectorAll(".project");
+  Array.prototype.forEach.call(cards, function (p) {
+    var h = p.querySelector("h3");
+    p.setAttribute("data-cat", (catMap[h ? h.textContent.trim() : ""] || []).join(" "));
+  });
+  var fbtns = document.querySelectorAll("[data-filter]");
+  Array.prototype.forEach.call(fbtns, function (b) {
+    b.addEventListener("click", function () {
+      var f = b.getAttribute("data-filter");
+      Array.prototype.forEach.call(fbtns, function (x) { x.setAttribute("aria-selected", x === b ? "true" : "false"); });
+      Array.prototype.forEach.call(cards, function (p) {
+        var cats = p.getAttribute("data-cat").split(" ");
+        p.hidden = f !== "all" && cats.indexOf(f) < 0;
+      });
+    });
+  });
+
+  /* Interactive terminal */
+  var shellOut = document.getElementById("shell-out");
+  var shellForm = document.getElementById("shell-form");
+  var cmdInput = document.getElementById("cmd");
+  var answers = {
+    help: ["about, skills, projects, experience, education, contact, theme, clear"],
+    about: ["Logesh S, QA Analyst at Twite AI Technologies.", "MCA graduate focused on manual and automation testing."],
+    skills: ["automation: Selenium WebDriver, Core Java, TestNG, Maven, POM, Extent Reports", "manual: functional, regression, retesting, UI, exploratory", "api and data: Postman, SQL", "process: STLC, SDLC, Agile, Git"],
+    projects: ["demo-web-shop: Selenium, Java, TestNG, Maven, POM", "google-pay: manual testing of a UPI payments app", "cashless-bus-system: React, Node, Express, MongoDB", "doorstep-repair-service: JavaScript, MySQL"],
+    experience: ["QA Analyst, Twite AI Technologies (after Nov 2026 to present)", "Software Testing Intern, Twite AI Technologies (17 Aug 2026 to 17 Nov 2026)"],
+    education: ["MCA, Kalasalingam University (8.74)", "Bachelor's degree in Computer Science, Sri S. Ramasamy Naidu Memorial College, Sattur (7.74)"],
+    contact: ["email: logeshseenivasan844@gmail.com", "github: github.com/Logesh-443", "linkedin: linkedin.com/in/logesh-s-1ab55525b"]
+  };
+  function say(text, cls) {
+    var d = document.createElement("div");
+    if (cls) d.className = cls;
+    d.textContent = text;
+    shellOut.appendChild(d);
+  }
+  function run(raw) {
+    var c = raw.trim().toLowerCase();
+    if (!c) return;
+    if (c === "clear") { shellOut.textContent = ""; return; }
+    say("$ " + c, "echo");
+    if (c === "theme") { if (themeBtn) themeBtn.click(); say("theme switched"); }
+    else if (answers[c]) { answers[c].forEach(function (l) { say(l); }); }
+    else { say("command not found: " + c + ". Type help.", "dim"); }
+    shellOut.scrollTop = shellOut.scrollHeight;
+  }
+  if (shellForm && cmdInput && shellOut) {
+    shellForm.addEventListener("submit", function (e) { e.preventDefault(); run(cmdInput.value); cmdInput.value = ""; });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-run]"), function (b) {
+      b.addEventListener("click", function () { run(b.getAttribute("data-run")); });
+    });
+  }
+
+  /* Copy email */
+  var btn = document.getElementById("copy");
+  var code = document.getElementById("email");
+  if (btn && code) {
+    var selectText = function () {
+      try { var r = document.createRange(); r.selectNodeContents(code); var s = window.getSelection(); s.removeAllRanges(); s.addRange(r); } catch (e) {}
+    };
+    btn.addEventListener("click", function () {
+      var done = function () { btn.textContent = "Copied"; setTimeout(function () { btn.textContent = "Copy email"; }, 1800); };
+      var fail = function () { selectText(); btn.textContent = "Selected, now copy"; };
+      try { navigator.clipboard.writeText(code.textContent.trim()).then(done, fail); } catch (e) { fail(); }
+    });
+  }
+})();
+</script>
